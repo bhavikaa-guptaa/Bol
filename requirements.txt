@@ -1,0 +1,10 @@
+# Core server, acoustic WAV analysis, cloud STT REST clients (OpenAI, Gemini, Deepgram),
+# STT failure benchmark metrics, and Hinglish speech coach run on Python 3.9+ standard library.
+#
+# Optional packages for local open-source STT & ASGI server:
+faster-whisper>=1.0.0
+numpy>=1.24.0
+fastapi>=0.110.0
+uvicorn>=0.29.0
+python-multipart>=0.0.9
+pytest>=8.0.0

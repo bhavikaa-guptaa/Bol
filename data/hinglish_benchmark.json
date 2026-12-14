@@ -1,0 +1,56 @@
+[
+  {
+    "id": "hinglish_01",
+    "topic": "Engineering Standup",
+    "speaker_style": "fast_code_switch",
+    "duration_sec": 7.8,
+    "reference": "Toh basically kal deployment ke time backend service crash ho gayi thi yaar so we had to rollback quickly",
+    "token_languages": ["hi", "en", "hi", "en", "hi", "en", "en", "en", "hi", "hi", "hi", "hi", "en", "en", "en", "en", "en", "en"],
+    "notes": "Starts with Hindi filler 'Toh' + English 'basically', switches mid-clause at 'deployment ke time' and 'crash ho gayi thi yaar'."
+  },
+  {
+    "id": "hinglish_02",
+    "topic": "Product Review",
+    "speaker_style": "filler_heavy",
+    "duration_sec": 8.4,
+    "reference": "Matlab agar user onboarding flow thoda simple ho na toh retention automatically improve ho jaata hai",
+    "token_languages": ["hi", "hi", "en", "en", "en", "hi", "en", "hi", "hi", "hi", "en", "en", "en", "hi", "hi", "hi"],
+    "notes": "Contains discourse filler 'Matlab' at start and tag particle 'na toh' right between English noun phrases."
+  },
+  {
+    "id": "hinglish_03",
+    "topic": "Client Pitch",
+    "speaker_style": "hesitant_switches",
+    "duration_sec": 9.1,
+    "reference": "Acha dekho our pricing tier is flexible matlab agar aap annual plan lete ho toh twenty percent discount mil jaayega",
+    "token_languages": ["hi", "hi", "en", "en", "en", "en", "en", "hi", "hi", "hi", "en", "en", "hi", "hi", "hi", "en", "en", "en", "hi", "hi"],
+    "notes": "Multiple switch boundaries with Hindi discourse markers ('Acha dekho', 'matlab', 'toh')."
+  },
+  {
+    "id": "hinglish_04",
+    "topic": "Design Critique",
+    "speaker_style": "hybrid_morphemes",
+    "duration_sec": 6.9,
+    "reference": "Yaar yeh button thoda zyada bright lag raha hai maybe we should tone down the contrast",
+    "token_languages": ["hi", "hi", "en", "hi", "hi", "en", "hi", "hi", "hi", "en", "en", "en", "en", "en", "en", "en"],
+    "notes": "Classic intra-sentential switch from Hindi evaluation ('lag raha hai') into English suggestion."
+  },
+  {
+    "id": "hinglish_05",
+    "topic": "Interview Prep",
+    "speaker_style": "mumbled_endings",
+    "duration_sec": 8.6,
+    "reference": "So basically maine distributed cache implement kiya tha kyunki database queries kaafi slow ho rahi thi peak traffic mein",
+    "token_languages": ["en", "en", "hi", "en", "en", "en", "hi", "hi", "hi", "en", "en", "hi", "en", "hi", "hi", "hi", "en", "en", "hi"],
+    "notes": "Heavy alternation between technical English nouns and Hindi verbs/postpositions."
+  },
+  {
+    "id": "hinglish_06",
+    "topic": "Team Retro",
+    "speaker_style": "conversational",
+    "duration_sec": 7.2,
+    "reference": "Haan woh bug fix toh ho gaya hai lekin QA testing abhi pending hai bhai",
+    "token_languages": ["hi", "hi", "en", "en", "hi", "hi", "hi", "hi", "hi", "en", "en", "hi", "en", "hi", "hi"],
+    "notes": "Short Hindi fillers 'Haan', 'toh', 'bhai' vulnerable to deletion or Anglicization."
+  }
+]

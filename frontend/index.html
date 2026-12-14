@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Bol — Hinglish Speech Coach</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <div class="logo">bol <span class="hi" lang="hi">बोल</span></div>
+      <nav class="seg" id="nav" role="tablist">
+        <button data-v="coach" aria-pressed="true" role="tab">Coach</button>
+        <button data-v="bench" aria-pressed="false" role="tab">STT failures</button>
+        <button data-v="keys" aria-pressed="false" role="tab">Engines</button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: COACH -->
+    <section id="coach">
+      <h1><span class="hi">Jaise aap bolte ho,</span> <span class="en">that’s how we listen.</span></h1>
+
+      <div class="sheet">
+        <div class="row">
+          <button class="go" id="rec">Record mic</button>
+          <label class="key">
+            or upload audio
+            <input type="file" id="up" accept="audio/*" style="margin:0" />
+          </label>
+          <select id="coach-engine" aria-label="Speech-to-text engine">
+            <option value="auto">Auto (ready STT or VAD aligner)</option>
+            <option value="manual">Manual / VAD aligner (offline)</option>
+            <option value="faster_whisper">Faster-Whisper (local)</option>
+            <option value="openai_whisper">OpenAI Whisper API</option>
+            <option value="gemini_stt">Google Gemini STT</option>
+            <option value="deepgram">Deepgram Nova-2</option>
+            <option value="simulated_profile">Simulated STT failure profile</option>
+          </select>
+        </div>
+
+        <audio id="au" controls hidden style="width:100%;margin-top:12px"></audio>
+
+        <label style="display:block;margin-top:14px">
+          What you said <span class="key">(optional if using live STT)</span>
+          <input id="tx" placeholder="Toh basically kal deployment ke time…" />
+        </label>
+
+        <div class="row">
+          <button class="go" id="an">Analyze my take</button>
+          <span class="key" id="msg" aria-live="polite">Record, upload, or try a sample below.</span>
+        </div>
+      </div>
+
+      <p style="margin:24px 0 8px">Or try a sample</p>
+      <div class="seg" id="pick" style="width:fit-content">
+        <button data-s="standup_rushed" aria-pressed="true">Standup update</button>
+        <button data-s="client_pitch_balanced" aria-pressed="false">Client pitch</button>
+      </div>
+
+      <div class="sheet">
+        <div class="words" id="words"></div>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <div class="row">
+          <button class="go" id="play">Play timeline</button>
+          <span class="key">
+            <span class="hi">Hindi</span>, <span class="en">English</span>. Highlight means filler, wavy line means unclear.
+          </span>
+        </div>
+        <div class="note" id="note" aria-live="polite">Tap a word to see how it sounded.</div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+      <div class="plan" id="plan"></div>
+    </section>
+
+    <!-- TAB 2: STT FAILURES -->
+    <section id="bench" hidden>
+      <h1><span class="hi">Kal</span> became <span class="en">“call”.</span></h1>
+      <p id="bench-subtitle">Word error rate at Hindi–English switch points across simulated failure profiles and live STT engines.</p>
+
+      <div class="sheet" id="bars"></div>
+
+      <h2>Engine comparison</h2>
+      <div class="sheet" style="overflow-x:auto">
+        <table id="tbl"></table>
+      </div>
+
+      <h2>Test your own audio</h2>
+      <div class="sheet">
+        <label>Ground-truth audio<input type="file" id="bench-up" accept="audio/*" /></label>
+        <label>Reference transcript<input id="bench-ref" placeholder="Exact spoken Hinglish words" /></label>
+        <div class="row" id="eng"></div>
+        <p style="margin-top:14px" class="row">
+          <button class="go" id="btn-live-bench">Run live audio comparison</button>
+          <button class="go alt" id="btn-corpus-bench">Run corpus benchmark</button>
+        </p>
+        <p class="key" id="bench-msg" aria-live="polite"></p>
+      </div>
+
+      <h2>Compare two transcripts</h2>
+      <div class="sheet">
+        <label>Reference<input id="ref" value="Toh basically kal deployment ke time backend service crash ho gayi thi yaar" /></label>
+        <label>STT output<input id="hyp" value="Basically call deployment kay time backend service crash ho gayi thi your" /></label>
+        <button class="go" id="diff">Show differences</button>
+        <div class="miss" id="out" aria-live="polite"></div>
+      </div>
+
+      <h2>Word-level alignment</h2>
+      <div class="sheet" id="align"></div>
+
+      <h2>What gets lost</h2>
+      <div class="sheet miss">
+        <p><s>toh</s> <span class="en">to</span>, <s>kal</s> <span class="en">call</span>, <s>yaar</s> <span class="en">your</span></p>
+        <p><s>matlab</s> <span class="en">mat lab</span>, <s>thoda</s> <span class="en">soda</span>, <s>dekho</s> <span class="en">deco</span></p>
+      </div>
+    </section>
+
+    <!-- TAB 3: ENGINES -->
+    <section id="keys" hidden>
+      <h1>Bring your own ears.</h1>
+      <div class="sheet">
+        <label>OpenAI API key<input id="key-openai" type="password" placeholder="sk-…" /></label>
+        <label>Gemini API key<input id="key-gemini" type="password" placeholder="AIza…" /></label>
+        <label>Deepgram API key<input id="key-deepgram" type="password" placeholder="dg_…" /></label>
+        <p>Faster-Whisper runs locally after installing <b>faster-whisper</b>. The offline failure profile and acoustic VAD aligner are ready now.</p>
+        <p class="key">Keys stay in browser memory for this session and are only sent when calling a cloud STT engine.</p>
+      </div>
+
+      <h2>Engine readiness</h2>
+      <div class="stats" id="cards" style="margin:0 0 16px"></div>
+      <div class="row">
+        <button class="go" id="btn-refresh-engines">Refresh status</button>
+        <span class="key" id="engines-msg" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
